@@ -6,15 +6,31 @@
     <title>Job board</title>
     <style>
       body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
-      li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; }
+      li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
       ul { padding: 0; }
       input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      button { border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #222; padding: 6px 12px; cursor: pointer; flex-shrink: 0; font-size: 14px; }
+      #jobs button:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; color: #1e293b; }
+      #jobs button:disabled { background: #eef7ee; color: #1e6b34; border-color: #b7dfbe; cursor: default; }
+      #saved button:hover:not(:disabled) { background: #fdf2f2; color: #b42318; border-color: #f3c7c7; }
+      button:disabled { cursor: default; }
+      .count { color: #666; font-weight: normal; }
+      .empty { color: #666; }
+      .error { color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 8px 12px; }
+      .error:empty { display: none; }
     </style>
   </head>
   <body>
+    <p id="error" class="error" role="alert"></p>
+
     <h1>Jobs</h1>
     <input id="search" placeholder="Search by title, company or place" />
     <ul id="jobs"></ul>
+
+    <h2>Saved jobs <span id="saved-count" class="count">(0)</span></h2>
+    <p id="saved-empty" class="empty">No saved jobs yet. Click Save on any job above to keep it here.</p>
+    <ul id="saved"></ul>
+
     <script type="module" src="/app.js"></script>
   </body>
 </html>
